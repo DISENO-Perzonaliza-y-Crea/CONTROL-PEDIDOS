@@ -233,7 +233,7 @@
     .tab svg { width:26px; height:26px; padding:0; transition:transform .15s; }
     .tab[aria-current="page"] svg { transform:translateY(-1px); }
     @media (min-width:768px) {
-      .tabbar { left:50%; right:auto; width:min(680px,calc(100% - 32px)); transform:translateX(-50%); bottom:12px; border:1px solid #EFE9F2; border-radius:26px; height:72px; padding-bottom:0; box-shadow:0 14px 40px -16px rgba(56,32,71,.4); }
+      nav.tabbar { left:50% !important; right:auto !important; margin:0 auto; width:min(600px,calc(100% - 32px)); transform:translateX(-50%); bottom:12px; border:1px solid #EFE9F2; border-radius:26px; height:72px; padding-bottom:0; box-shadow:0 14px 40px -16px rgba(56,32,71,.4); }
       .tab { font-size:13px; }
       body { padding-bottom:calc(96px + env(safe-area-inset-bottom)); }
       .actionbar { bottom:0; }
@@ -482,8 +482,6 @@
 
             <div class="bg-white rounded-3xl border border-line p-4 sm:p-5 space-y-4">
               <h2 class="font-bold">Personalízalo</h2>
-              <label class="block"><span class="text-sm text-soft">Nombre o frase</span>
-                <input id="detail-phrase" type="text" placeholder="Ej. Mis XV Valeria, 12 de diciembre" class="mt-1 w-full h-12 px-4 rounded-xl bg-paper border border-line text-base focus:outline-none focus:border-plum"></label>
               <div id="detail-variant-row" class="grid grid-cols-2 gap-3">
                 <label id="detail-variant-wrap" class="block"><span class="text-sm text-soft" id="detail-variant-label">Opción</span>
                   <select id="detail-variant" class="mt-1 w-full h-12 px-3 rounded-xl bg-paper border border-line text-base focus:outline-none focus:border-plum"></select></label>
@@ -506,14 +504,12 @@
                 <ul id="detail-tiers" class="mt-3 pt-3 border-t border-line text-sm space-y-1"></ul>
                 <p id="detail-group-note" class="mt-2 text-xs text-soft"></p>
               </div>
-              <label class="block"><span class="text-sm text-soft">Tu diseño o foto (opcional)</span>
-                <input id="detail-file" type="file" accept="image/*,.pdf,.ai,.svg" class="mt-1 w-full text-sm text-soft file:mr-3 file:h-11 file:px-4 file:rounded-xl file:border-0 file:bg-ink file:text-white file:font-semibold cursor-pointer"></label>
               <button id="detail-quote-btn" onclick="quoteCurrentProduct()" class="w-full h-12 rounded-xl bg-paper border border-line font-semibold flex items-center justify-center gap-2"><i class="fas fa-calculator text-plum"></i> <span>Calcular precio exacto</span></button>
             </div>
 
             <div id="detail-actions" class="actionbar fixed inset-x-0 z-30 bg-white border-t border-line px-4 py-3 md:static md:p-0 md:border-0 md:bg-transparent flex items-center gap-2">
               <div id="detail-total-box" class="hidden leading-tight mr-1 shrink-0"><p class="text-xs text-soft">Total</p><p class="font-display font-semibold text-lg" id="sheet-total-bar">$0.00</p></div>
-              <button onclick="addDetailToCart()" class="flex-1 h-12 rounded-xl bg-fucsia text-white font-bold flex items-center justify-center gap-2"><i class="fas fa-bag-shopping"></i> Agregar al carrito</button>
+              <button onclick="openOrderDetails()" class="flex-1 h-12 rounded-xl bg-fucsia text-white font-bold flex items-center justify-center gap-2"><i class="fas fa-bag-shopping"></i> Agregar al carrito</button>
               <a id="whatsapp-btn" href="#" target="_blank" rel="noopener" class="h-12 w-12 md:w-auto md:px-5 rounded-xl bg-[#1FAF5A] text-white font-bold flex items-center justify-center gap-2" aria-label="Preguntar por WhatsApp"><i class="fab fa-whatsapp text-xl"></i><span class="hidden md:inline">Preguntar</span></a>
             </div>
           </div>
@@ -536,7 +532,26 @@
             </fieldset>
 
             <fieldset class="bg-white rounded-3xl border border-line p-4 sm:p-5">
-              <legend class="font-bold px-1">2. Medida y cantidad</legend>
+              <legend class="font-bold px-1">2. Paquetes circulares</legend>
+              <p class="text-sm text-soft">Elige el diámetro, indica cuántas piezas necesitas y calculamos el precio. También puedes cotizar una medida personalizada.</p>
+              <div class="mt-3 grid grid-cols-3 min-[480px]:grid-cols-5 gap-2">
+                  <label class="finish"><input type="radio" name="sk-preset" value="2" onchange="selectSheetPreset(2)"><span>2 cm</span></label>
+                  <label class="finish"><input type="radio" name="sk-preset" value="3" onchange="selectSheetPreset(3)"><span>3 cm</span></label>
+                  <label class="finish"><input type="radio" name="sk-preset" value="4" onchange="selectSheetPreset(4)"><span>4 cm</span></label>
+                  <label class="finish"><input type="radio" name="sk-preset" value="5" onchange="selectSheetPreset(5)"><span>5 cm</span></label>
+                  <label class="finish"><input type="radio" name="sk-preset" value="6" onchange="selectSheetPreset(6)"><span>6 cm</span></label>
+                  <label class="finish"><input type="radio" name="sk-preset" value="7" onchange="selectSheetPreset(7)"><span>7 cm</span></label>
+                  <label class="finish"><input type="radio" name="sk-preset" value="8" onchange="selectSheetPreset(8)"><span>8 cm</span></label>
+                  <label class="finish"><input type="radio" name="sk-preset" value="9" onchange="selectSheetPreset(9)"><span>9 cm</span></label>
+                  <label class="finish"><input type="radio" name="sk-preset" value="10" onchange="selectSheetPreset(10)"><span>10 cm</span></label>
+                  <label class="finish"><input type="radio" name="sk-preset" value="silueta" onchange="selectSheetPreset('silueta')"><span>Silueta</span></label>
+                  <label class="finish"><input type="radio" name="sk-preset" value="custom" onchange="selectSheetPreset(null)" checked><span>Personalizado</span></label>
+              </div>
+              <p class="mt-3 text-sm text-soft">La cantidad se elige por piezas en el paso 3. En "Silueta" escribe ahí el ancho y alto de tu diseño.</p>
+            </fieldset>
+
+            <fieldset class="bg-white rounded-3xl border border-line p-4 sm:p-5">
+              <legend class="font-bold px-1">3. Medida y cantidad</legend>
               <div class="grid grid-cols-2 gap-3 mt-1">
                 <label class="block"><span class="text-sm text-soft">Ancho (cm)</span>
                   <input type="number" inputmode="decimal" id="sheet-width" value="5" min="0.5" step="0.1" oninput="calculateSheetNesting()" class="mt-1 w-full h-12 px-4 rounded-xl bg-paper border border-line text-lg font-semibold focus:outline-none focus:border-plum"></label>
@@ -554,8 +569,15 @@
             </fieldset>
 
             <fieldset class="bg-white rounded-3xl border border-line p-4 sm:p-5">
-              <legend class="font-bold px-1">3. Acabados</legend>
+              <legend class="font-bold px-1">4. Acabados</legend>
               <p class="text-sm text-soft">Elige los acabados que quieres para tus stickers.</p>
+              <div class="mt-3">
+                <p class="text-sm font-semibold mb-2">Acabado <span class="text-soft font-normal">(sin costo adicional)</span></p>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="finish"><input type="radio" name="sk-acabado" value="brillante" onchange="calculateSheetNesting()" checked><span>Brillante</span></label>
+                  <label class="finish"><input type="radio" name="sk-acabado" value="mate" onchange="calculateSheetNesting()"><span>Mate</span></label>
+                </div>
+              </div>
               <div class="mt-3">
                 <p class="text-sm font-semibold mb-2">Laminado</p>
                 <div class="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2">
@@ -596,6 +618,8 @@
                 <dt class="text-soft">Lugares libres en la última hoja</dt><dd id="sheet-free-slots" class="text-right">0</dd>
                 <dt class="text-soft">Espacio sobrante por hoja</dt><dd id="sheet-leftover" class="text-right">—</dd>
                 <dt class="text-soft">Separación</dt><dd class="text-right">0.4 cm</dd>
+                <dt class="text-soft pkg-only hidden">Precio total del paquete</dt><dd id="sheet-pkg-total" class="text-right font-semibold text-plum pkg-only hidden">—</dd>
+                <dt class="text-soft pkg-only hidden">Precio por sticker</dt><dd id="sheet-pkg-unit" class="text-right font-semibold text-plum pkg-only hidden">—</dd>
               </dl>
             </div>
             <details class="bg-white rounded-3xl border border-line p-4 sm:p-5 group" open>
@@ -631,6 +655,21 @@
   </footer>
 
   <!-- ===================== BARRA DE PESTAÑAS (móvil) ===================== -->
+  <!-- Detalles del pedido: solo aparece al momento de pedir -->
+  <div id="order-details-overlay" class="hidden fixed inset-0 z-50 bg-black/40 flex items-end md:items-center justify-center" onclick="if(event.target===this)closeOrderDetails()">
+    <div class="bg-white w-full md:max-w-md rounded-t-3xl md:rounded-3xl p-5 space-y-4 max-h-[90vh] overflow-auto" style="padding-bottom:calc(1.25rem + env(safe-area-inset-bottom))" role="dialog" aria-label="Detalles del pedido">
+      <h2 class="font-display font-semibold text-2xl">Detalles del pedido</h2>
+      <label class="block"><span class="text-sm text-soft">Nombre o frase (opcional)</span>
+        <input id="detail-phrase" type="text" placeholder="Ej. Mis XV Valeria, 12 de diciembre" class="mt-1 w-full h-12 px-4 rounded-xl bg-paper border border-line text-base focus:outline-none focus:border-plum"></label>
+      <label class="block"><span class="text-sm text-soft">Tu diseño o foto de la galería (opcional)</span>
+        <input id="detail-file" type="file" accept="image/*,.pdf,.ai,.svg" class="mt-1 w-full text-sm text-soft file:mr-3 file:h-11 file:px-4 file:rounded-xl file:border-0 file:bg-ink file:text-white file:font-semibold cursor-pointer"></label>
+      <div class="flex gap-2 pt-1">
+        <button onclick="closeOrderDetails()" class="h-12 px-5 rounded-xl border border-line font-semibold">Cancelar</button>
+        <button onclick="confirmOrderDetails()" class="flex-1 h-12 rounded-xl bg-fucsia text-white font-bold flex items-center justify-center gap-2"><i class="fas fa-bag-shopping"></i> Agregar al carrito</button>
+      </div>
+    </div>
+  </div>
+
   <nav class="tabbar fixed bottom-0 inset-x-0 z-40 bg-white border-t border-line grid grid-cols-4 text-[11px] font-semibold text-soft" aria-label="Navegación principal">
     <a href="#" data-nav="catalog" onclick="goHome(); return false;" class="tab flex flex-col items-center justify-center gap-1"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Inicio<span class="tab-dot w-1 h-1 rounded-full bg-fucsia opacity-0"></span></a>
     <a href="#" data-nav="catalog-grid" onclick="goCatalog(); return false;" class="tab flex flex-col items-center justify-center gap-1"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Catálogo<span class="tab-dot w-1 h-1 rounded-full bg-fucsia opacity-0"></span></a>
@@ -753,6 +792,10 @@
         description: 'Paquete de 100 tarjetas de presentación de 8.5 × 5.5 cm en couché grueso, con opción de laminado mate, brillante o suaje.',
         variants: ['Paquete de 100 tarjetas (8.5 × 5.5 cm)'],
         views: ['TARJ PRESEN 1.png', 'TARJ PRESEN 2.png', 'TARJ PRESEN 3.png', 'TARJ PRESEN 4.png'] },
+      { id: 'notas-remision', name: 'Notas de Remisión', category: 'Impresión y Papelería', price: 'Desde $150.00 MXN', basePrice: 150,
+        description: 'Notas de remisión personalizadas para tu negocio. Disponibles en tamaño media carta (21.5 × 14 cm) y cuarto de carta (10.8 × 14 cm), en paquete de 50 notas o por millar.',
+        variants: ['Media carta (21.5 × 14 cm) · 50 notas', 'Media carta (21.5 × 14 cm) · 1 millar', 'Cuarto de carta (10.8 × 14 cm) · 50 notas', 'Cuarto de carta (10.8 × 14 cm) · 1 millar'],
+        views: ['Notas de Remision.png'] },
       { id: 'sudaderas', name: 'Sudaderas Personalizadas', category: 'Ropa y Textiles', price: 'Desde $330.00 MXN', basePrice: 330,
         description: 'Sudaderas de algodón suave personalizadas en DTF textil de alta definición y gran durabilidad.',
         variants: ['Diseño en el pecho', 'Logo y diseño en la espalda'], sizes: ['Chica', 'Mediana', 'Grande', 'Extra grande', 'Infantil'],
@@ -794,8 +837,9 @@
       { id: 'kit-navideno-pintar', name: 'Kit Navideño para Pintar', category: 'Eventos y Fiestas', price: 'Consultar precio', basePrice: null,
         description: 'Figura de madera para pintar con pinturas de colores y pincel, en bolsa con diseño navideño personalizado. Ideal para posadas, intercambios y actividades con niños.',
         views: ['ESFERA PINTAR 1.png', 'ESFERA PINTAR 2.png', 'ESFERA PINTAR 3.png'] },
-      { id: 'esfera-acrilico', name: 'Esfera de Acrílico Personalizada', category: 'Regalos & Termos', price: 'Consultar precio', basePrice: null,
+      { id: 'esfera-acrilico', name: 'Esfera de Acrílico Personalizada', category: 'Regalos & Termos', price: '$55.00 MXN', basePrice: 55,
         description: 'Esfera navideña de acrílico con moño y nombre o diseño personalizado. Ideal para el árbol o como regalo de Navidad.',
+        variants: ['Esfera de acrílico'],
         views: ['ESFERA ACRILICO 1.png', 'EFERA ARCRILICO 2.png'] },
       { id: 'esfera-3d', name: 'Esfera Navideña 3D Personalizada', category: 'Regalos & Termos', price: '$65.00 MXN', basePrice: 65,
         description: 'Esfera navideña con moño y nombre personalizado en relieve. Un detalle único para el árbol de cada integrante de la familia.',
@@ -894,6 +938,8 @@
         'Taza blanca 11 oz': [{ min: 1, max: 5, price: 80 }, { min: 6, max: null, price: 40 }] } },
       'burbujas-grandes': { unit: ['pieza', 'piezas'], group: 'product', variants: {
         'Burbuja grande': [{ min: 1, max: 15, price: 20 }, { min: 16, max: null, price: 17 }] } },
+      'esfera-acrilico': { unit: ['esfera', 'esferas'], group: 'product', variants: {
+        'Esfera de acrílico': [{ min: 1, max: 3, price: 55 }, { min: 4, max: null, price: 42.5 }] } },
       'esfera-3d': { unit: ['esfera', 'esferas'], group: 'product', variants: {
         'Esfera 3D con nombre': [{ min: 1, max: null, price: 65 }] } },
       'carta-reyes': { unit: ['carta', 'cartas'], group: 'product', variants: {
@@ -908,6 +954,11 @@
         'Vaso 770 ml sencillo': [{ min: 1, max: 30, price: 30 }, { min: 31, max: null, price: 27 }] } },
       'vaso-770-mono': { unit: ['vaso', 'vasos'], group: 'product', variants: {
         'Vaso 770 ml con moño': [{ min: 1, max: 30, price: 35 }, { min: 31, max: null, price: 32 }] } },
+      'notas-remision': { unit: ['paquete', 'paquetes'], group: 'product', pack: true, variants: {
+        'Media carta (21.5 × 14 cm) · 50 notas':     [{ min: 1, max: null, price: 280 }],
+        'Media carta (21.5 × 14 cm) · 1 millar':     [{ min: 1, max: null, price: 2900 }],
+        'Cuarto de carta (10.8 × 14 cm) · 50 notas': [{ min: 1, max: null, price: 150 }],
+        'Cuarto de carta (10.8 × 14 cm) · 1 millar': [{ min: 1, max: null, price: 1900 }] } },
       'tarjetas-presentacion': { unit: ['paquete', 'paquetes'], group: 'product', pack: true, variants: {
         'Paquete de 100 tarjetas (8.5 × 5.5 cm)': [{ min: 1, max: null, price: 330 }] } },
       'tatuajes': { unit: ['paquete', 'paquetes'], group: 'product', pack: true, variants: {
@@ -1638,6 +1689,34 @@
       'sk-reverso':  { none: { name: 'Sin impresión por el reverso', price: 0 }, yes: { name: 'Impresión por el reverso', price: 17.6 } }
     };
     let lastSheetQuote = null;
+    // Acabado del sticker: solo se muestra en la cotización, no cambia costos ni ganancia
+    const STICKER_SHINE = { brillante: 'Acabado brillante', mate: 'Acabado mate' };
+    // Paquete circular seleccionado (diámetro en cm) o null si la medida es personalizada
+    let sheetPreset = null;
+    // Precio por sticker y mínimo de piezas de cada paquete circular (diámetro en cm)
+    const CIRCLE_PACKS = {};
+    [2, 3, 4, 5, 6, 7, 8, 9, 10].forEach(d => { CIRCLE_PACKS[d] = { price: d === 2 ? 3 : 4, min: d >= 7 ? 20 : 40 }; });
+    let sheetMinMsg = '';
+    function selectSheetPreset(d) {
+      sheetPreset = d;
+      if (d === 'silueta') {
+        const qs = document.getElementById('sheet-qty');
+        if ((parseInt(qs.value) || 0) < 40) qs.value = 40;               // mínimo de siluetas
+      }
+      if (d && d !== 'silueta') {                                          // El paquete fija el diámetro; la cantidad se elige por piezas
+        document.getElementById('sheet-width').value = d;
+        document.getElementById('sheet-height').value = d;
+        const qEl = document.getElementById('sheet-qty');
+        if ((parseInt(qEl.value) || 0) < CIRCLE_PACKS[d].min) qEl.value = CIRCLE_PACKS[d].min;   // respeta el mínimo de piezas
+      }
+      calculateSheetNesting();
+    }
+    window.selectSheetPreset = selectSheetPreset;
+    // Detalles del pedido: se piden solo cuando el cliente va a agregar al carrito
+    function openOrderDetails() { document.getElementById('order-details-overlay').classList.remove('hidden'); }
+    function closeOrderDetails() { document.getElementById('order-details-overlay').classList.add('hidden'); }
+    function confirmOrderDetails() { closeOrderDetails(); addDetailToCart(); }
+    Object.assign(window, { openOrderDetails, closeOrderDetails, confirmOrderDetails });
 
     function sheetFit(w, h) {
       const cols = Math.floor((SHEET.usableW + SEP) / (w + SEP) + 1e-9);
@@ -1648,7 +1727,14 @@
     function calculateSheetNesting() {
       const w = parseFloat(document.getElementById('sheet-width').value) || 0;
       const h = parseFloat(document.getElementById('sheet-height').value) || 0;
+      // Si cambian la medida a mano, el paquete circular pasa a "Personalizado"
+      if (sheetPreset && sheetPreset !== 'silueta' && (w !== sheetPreset || h !== sheetPreset)) {
+        sheetPreset = null;
+        const cu = document.querySelector('input[name="sk-preset"][value="custom"]'); if (cu) cu.checked = true;
+      }
       const qty = Math.max(1, parseInt(document.getElementById('sheet-qty').value) || 1);
+      const shineEl = document.querySelector('input[name="sk-acabado"]:checked');
+      const shine = STICKER_SHINE[shineEl ? shineEl.value : 'brillante'];
       const mat = SHEET_MATERIALS[document.getElementById('sheet-material-select').value];
       const finishes = Object.keys(STICKER_FINISHES).map(group => {
         const sel = document.querySelector(`input[name="${group}"]:checked`);
@@ -1672,7 +1758,11 @@
       else hint.classList.add('hidden');
 
       const pages = Math.ceil(qty / fit.perPage);
-      const base = pages * mat.price;
+      const pack = sheetPreset ? (sheetPreset === 'silueta' ? { price: 5, min: 40 } : CIRCLE_PACKS[sheetPreset]) : null;   // silueta: $5 por etiqueta
+      const belowMin = !!pack && qty < pack.min;
+      sheetMinMsg = belowMin ? (sheetPreset === 'silueta' ? `El mínimo para etiquetas de silueta es de ${pack.min} piezas.` : `El mínimo para stickers de ${sheetPreset} cm es de ${pack.min} piezas.`) : '';
+      if (belowMin) { hint.textContent = sheetMinMsg; hint.classList.remove('hidden'); }
+      const base = pack ? qty * pack.price : pages * mat.price;
       const chosen = finishes.filter(x => x.price > 0);
       const extrasPerSheet = chosen.reduce((sum, x) => sum + x.price, 0);
       const extras = pages * extrasPerSheet;
@@ -1688,11 +1778,18 @@
       document.getElementById('sheet-leftover').textContent = `${r1(SHEET.usableW - usedW)} × ${r1(SHEET.usableH - usedH)} cm`;
       document.getElementById('sheet-per-page').textContent = fit.perPage;
       document.getElementById('sheet-total-pages').textContent = pages;
-      // Stickers: el precio se da por WhatsApp (los costos internos siguen calculándose, no se muestran)
-      document.getElementById('sheet-total-price').textContent = 'Consultar precio';
+      // Medida personalizada: el precio se da por WhatsApp. Paquetes circulares: se muestra el total y el precio por sticker
+      const isPkg = !!sheetPreset;
+      document.getElementById('sheet-total-price').textContent = isPkg ? (belowMin ? `Mínimo ${pack.min} piezas` : money(total)) : 'Consultar precio';
+      document.querySelectorAll('.pkg-only').forEach(e => e.classList.toggle('hidden', !isPkg));
+      if (isPkg) {
+        document.getElementById('sheet-pkg-total').textContent = belowMin ? '—' : money(total);
+        document.getElementById('sheet-pkg-unit').textContent = belowMin ? '—' : '$' + (total / qty).toFixed(2);
+      }
 
-      lastSheetQuote = { mat: mat.name, w, h, qty, fit, pages, base, extrasTotal: extras, total, extras: chosen.map(x => x.name) };
-      const tb = document.getElementById('sheet-total-bar'); if (tb) tb.textContent = 'Consultar';
+      lastSheetQuote = { mat: mat.name, w, h, qty, fit, pages, base, extrasTotal: extras, total, extras: chosen.map(x => x.name), shine, preset: sheetPreset };
+      if (belowMin) lastSheetQuote = null;   // no se puede pedir por debajo del mínimo
+      const tb = document.getElementById('sheet-total-bar'); if (tb) tb.textContent = isPkg ? (belowMin ? 'Mínimo' : money(total)) : 'Consultar';
       drawSheetCanvas(fit, Math.min(qty, fit.perPage));
     }
 
@@ -1729,18 +1826,20 @@
 
     function sheetQuoteText(q) {
       return `Hola PERSONALIZA STUDIO, quiero cotizar STICKERS (hoja 33×48 cm):\n` +
-        `• Material: ${q.mat}\n• Medida: ${q.w} × ${q.h} cm\n• Cantidad: ${q.qty}\n` +
+        `• Material: ${q.mat}\n• ${q.preset === 'silueta' ? 'Etiquetas de silueta: ' + q.w + ' × ' + q.h + ' cm' : q.preset ? 'Paquete circular de ' + q.preset + ' cm de diámetro' : 'Medida: ' + q.w + ' × ' + q.h + ' cm'}\n• Cantidad: ${q.qty}\n` +
+        `• ${q.shine}\n` +
         `• ${q.fit.perPage} stickers por hoja, ${q.pages} hoja(s)\n` +
         (q.extras.length ? `• Acabados: ${q.extras.join(', ')}\n` : '') +
+        (q.preset ? `• Total del paquete: ${money(q.total)} (${'$' + (q.total / q.qty).toFixed(2)} por sticker)\n` : '') +
         (document.getElementById('detail-phrase').value.trim() ? `• Texto: ${document.getElementById('detail-phrase').value.trim()}\n` : '') +
         `¿Me pueden dar el precio?`;
     }
-    function sendSheetQuoteWA() { if (!lastSheetQuote) { toast('Revisa las medidas de tu sticker'); return; } window.open(waLink(sheetQuoteText(lastSheetQuote)), '_blank'); }
+    function sendSheetQuoteWA() { if (!lastSheetQuote) { toast(sheetMinMsg || 'Revisa las medidas de tu sticker'); return; } window.open(waLink(sheetQuoteText(lastSheetQuote)), '_blank'); }
     function addSheetQuoteToCart() {
-      const q = lastSheetQuote; if (!q) { toast('Revisa las medidas de tu sticker'); return; }
+      const q = lastSheetQuote; if (!q) { toast(sheetMinMsg || 'Revisa las medidas de tu sticker'); return; }
       const phrase = document.getElementById('detail-phrase').value.trim();
       const file = document.getElementById('detail-file').files[0];
-      addToCart({ name: `Stickers ${q.mat}`, details: [`${q.w}×${q.h} cm`, ...q.extras, phrase && `“${phrase}”`, file && `diseño: ${file.name}`].filter(Boolean).join(', '), qty: 1, pieces: `${q.qty} stickers en ${q.pages} hoja(s)`, total: null });
+      addToCart({ name: `Stickers ${q.mat}`, details: [q.preset === 'silueta' ? `silueta ${q.w}×${q.h} cm` : q.preset ? `circular ${q.preset} cm` : `${q.w}×${q.h} cm`, q.shine, ...q.extras, phrase && `“${phrase}”`, file && `diseño: ${file.name}`].filter(Boolean).join(', '), qty: 1, pieces: `${q.qty} stickers en ${q.pages} hoja(s)`, total: q.preset ? q.total : null });
     }
     Object.assign(window, { calculateSheetNesting, sendSheetQuoteWA, addSheetQuoteToCart });
 
