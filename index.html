@@ -480,7 +480,7 @@
               <div id="detail-colors" class="mt-3 grid grid-cols-8 gap-2.5 max-w-[420px]" role="radiogroup" aria-label="Color del vaso"></div>
             </div>
 
-            <div class="bg-white rounded-3xl border border-line p-4 sm:p-5 space-y-4">
+            <div id="detail-personalize-card" class="bg-white rounded-3xl border border-line p-4 sm:p-5 space-y-4">
               <h2 class="font-bold">Personalízalo</h2>
               <div id="detail-variant-row" class="grid grid-cols-2 gap-3">
                 <label id="detail-variant-wrap" class="block"><span class="text-sm text-soft" id="detail-variant-label">Opción</span>
@@ -517,24 +517,30 @@
 
         <section id="sticker-quoter" class="hidden px-4 md:px-0 mt-8 scroll-mt-20">
           <h2 class="font-display font-semibold text-2xl md:text-3xl">Cotiza tus stickers</h2>
-          <p class="text-soft mt-1 max-w-[60ch]">Hoja tabloide de 33 × 48 cm, área imprimible de 32 × 47 cm y 0.4 cm fijos entre stickers.</p>
         <div class="mt-4 grid lg:grid-cols-12 gap-6">
           <div class="lg:col-span-7 space-y-5">
             <fieldset class="bg-white rounded-3xl border border-line p-4 sm:p-5">
               <legend class="font-bold px-1">1. Material</legend>
               <select id="sheet-material-select" onchange="calculateSheetNesting()" class="mt-1 w-full h-12 px-4 rounded-xl bg-paper border border-line text-base font-semibold focus:outline-none focus:border-plum">
-                <option value="couche">Papel couché</option>
+                <optgroup label="Papel couché">
+                  <option value="couche-ligero">Couché ligero a medio</option>
+                  <option value="couche-estandar">Couché estándar / versátil</option>
+                  <option value="couche-grueso">Couché grueso / cartulina</option>
+                </optgroup>
                 <option value="opalina">Papel opalina</option>
                 <option value="adhesivo" selected>Papel adhesivo</option>
                 <option value="vinil-blanco">Vinil blanco</option>
                 <option value="vinil-transparente">Vinil transparente</option>
               </select>
+              <p id="sheet-material-desc" class="mt-2 text-sm text-soft hidden"></p>
             </fieldset>
 
             <fieldset class="bg-white rounded-3xl border border-line p-4 sm:p-5">
-              <legend class="font-bold px-1">2. Paquetes circulares</legend>
-              <p class="text-sm text-soft">Elige el diámetro, indica cuántas piezas necesitas y calculamos el precio. También puedes cotizar una medida personalizada.</p>
-              <div class="mt-3 grid grid-cols-3 min-[480px]:grid-cols-5 gap-2">
+              <legend class="font-bold px-1">2. Paquetes Estándar</legend>
+              <p class="text-sm text-soft">Elige tu medida, indica cuántas piezas necesitas y calculamos el precio. También puedes cotizar una medida personalizada.</p>
+              <div class="mt-3">
+                <p class="text-sm font-semibold mb-2">Circulares o cuadrados <span class="text-soft font-normal">(diámetro o medida de un lado)</span></p>
+                <div class="grid grid-cols-3 min-[480px]:grid-cols-5 gap-2">
                   <label class="finish"><input type="radio" name="sk-preset" value="2" onchange="selectSheetPreset(2)"><span>2 cm</span></label>
                   <label class="finish"><input type="radio" name="sk-preset" value="3" onchange="selectSheetPreset(3)"><span>3 cm</span></label>
                   <label class="finish"><input type="radio" name="sk-preset" value="4" onchange="selectSheetPreset(4)"><span>4 cm</span></label>
@@ -544,19 +550,25 @@
                   <label class="finish"><input type="radio" name="sk-preset" value="8" onchange="selectSheetPreset(8)"><span>8 cm</span></label>
                   <label class="finish"><input type="radio" name="sk-preset" value="9" onchange="selectSheetPreset(9)"><span>9 cm</span></label>
                   <label class="finish"><input type="radio" name="sk-preset" value="10" onchange="selectSheetPreset(10)"><span>10 cm</span></label>
-                  <label class="finish"><input type="radio" name="sk-preset" value="silueta" onchange="selectSheetPreset('silueta')"><span>Silueta</span></label>
-                  <label class="finish"><input type="radio" name="sk-preset" value="custom" onchange="selectSheetPreset(null)" checked><span>Personalizado</span></label>
+                </div>
               </div>
-              <p class="mt-3 text-sm text-soft">La cantidad se elige por piezas en el paso 3. En "Silueta" escribe ahí el ancho y alto de tu diseño.</p>
+              <div class="mt-3">
+                <div class="grid grid-cols-1 gap-2">
+                  <label class="finish"><input type="radio" name="sk-preset" value="custom" onchange="selectSheetCustom()"><span>Medida personalizada / Silueta / Rectángulo</span></label>
+                </div>
+              </div>
             </fieldset>
 
             <fieldset class="bg-white rounded-3xl border border-line p-4 sm:p-5">
               <legend class="font-bold px-1">3. Medida y cantidad</legend>
+              <div id="sheet-custom-size" class="hidden">
+                <p class="text-sm text-soft">Escribe el ancho y el alto máximos de tu diseño.</p>
               <div class="grid grid-cols-2 gap-3 mt-1">
-                <label class="block"><span class="text-sm text-soft">Ancho (cm)</span>
+                <label class="block"><span class="text-sm text-soft">Ancho máximo (cm)</span>
                   <input type="number" inputmode="decimal" id="sheet-width" value="5" min="0.5" step="0.1" oninput="calculateSheetNesting()" class="mt-1 w-full h-12 px-4 rounded-xl bg-paper border border-line text-lg font-semibold focus:outline-none focus:border-plum"></label>
-                <label class="block"><span class="text-sm text-soft">Alto (cm)</span>
+                <label class="block"><span class="text-sm text-soft">Alto máximo (cm)</span>
                   <input type="number" inputmode="decimal" id="sheet-height" value="5" min="0.5" step="0.1" oninput="calculateSheetNesting()" class="mt-1 w-full h-12 px-4 rounded-xl bg-paper border border-line text-lg font-semibold focus:outline-none focus:border-plum"></label>
+              </div>
               </div>
               <label class="block mt-3"><span class="text-sm text-soft">Cantidad de stickers</span>
                 <div class="mt-1 flex items-center gap-2">
@@ -602,6 +614,11 @@
                 </div>
               </div>
             </fieldset>
+
+            <div class="bg-white rounded-3xl border border-line p-4 sm:p-5">
+              <p class="font-bold">NOTA</p>
+              <p class="text-sm text-soft mt-1">Las medidas son aproximadas, pueden variar y se toma en cuenta la medida más grande para realizar la cotización. Los colores pueden presentar pequeñas variaciones de tonalidad entre el diseño original y el resultado de impresión.</p>
+            </div>
           </div>
 
           <div class="lg:col-span-5 space-y-5 lg:sticky lg:top-24 self-start">
@@ -730,7 +747,7 @@
     const DEFAULT_VARIANTS = ['Estándar', 'Especial / Premium'];
     const productsDatabase = [
       { id: 'stickers-hoja', name: 'Stickers', category: 'Impresión y Papelería', price: 'Consultar precio', basePrice: null, quote: 'sheet',
-        description: 'Stickers y etiquetas impresos en hoja tabloide de 33×48 cm (área imprimible de 32×47 cm). Elige el material: papel couché, papel opalina, papel adhesivo, vinil blanco o vinil transparente. Acabados opcionales: laminado, suaje e impresión por el reverso.',
+        description: 'Stickers y etiquetas impresos en papel. Elige el material: papel couché, papel opalina, papel adhesivo, vinil blanco o vinil transparente. Acabados opcionales: laminado, suaje e impresión por el reverso. Si lleva impresión por el reverso, sube $2 por pieza.',
         variants: ['Papel Adhesivo', 'Papel Couché', 'Papel Opalina', 'Vinil Blanco', 'Vinil Transparente'],
         views: ['STICKERS MEDIDAS.png', 'STICKERS TRANS 1.jfif', 'STICKERS TRANS 2.jfif', 'STICKER 2.jfif', 'STICKER 3.jfif', 'STICKERS 4.jfif', 'LIB COLOREAR 1.png', 'TARJ PRESEN 1.png'] },
       { id: 'vinil-corte-colores', name: 'Vinil de Corte de Colores', category: 'Materiales por Metro', price: '$640.00 MXN / metro ($160 por ¼ m)', basePrice: 160, quote: 'vinil-corte',
@@ -1237,6 +1254,7 @@
       const isSheet = product.quote === 'sheet';
       document.getElementById('sticker-quoter').classList.toggle('hidden', !isSheet);
       document.getElementById('detail-variant-row').classList.toggle('hidden', isSheet);
+      document.getElementById('detail-personalize-card').classList.toggle('hidden', isSheet);   // en stickers no se muestra
       document.getElementById('detail-total-box').classList.toggle('hidden', !isSheet && !rule);
       const quoteBtn = document.getElementById('detail-quote-btn');
       quoteBtn.classList.toggle('hidden', !product.quote);
@@ -1678,7 +1696,11 @@
 
     // ---------- ETIQUETAS POR HOJA 33×48 ----------
     const SHEET_MATERIALS = {
-      'couche': { name: 'Papel Couché', price: 56 }, 'opalina': { name: 'Papel Opalina', price: 56 },
+      // Los tres tipos de couché tienen el mismo costo
+      'couche-ligero':   { name: 'Papel Couché ligero a medio', price: 56, desc: 'Ligero a medio: ideal para interiores de revistas, volantes o flyers masivos y hojas que se doblan fácil.' },
+      'couche-estandar': { name: 'Papel Couché estándar / versátil', price: 56, desc: 'Estándar / versátil: común en trípticos, folletos corporativos, pósters y catálogos con buena presencia.' },
+      'couche-grueso':   { name: 'Papel Couché grueso / cartulina', price: 56, desc: 'Grueso / cartulina: usado en portadas, postales, invitaciones, menús y tarjetas de presentación.' },
+      'opalina': { name: 'Papel Opalina', price: 56 },
       'adhesivo': { name: 'Papel Adhesivo', price: 56 }, 'vinil-blanco': { name: 'Vinil Blanco', price: 88 },
       'vinil-transparente': { name: 'Vinil Transparente', price: 88 }
     };
@@ -1686,31 +1708,34 @@
     const STICKER_FINISHES = {
       'sk-laminado': { none: { name: 'Sin laminado', price: 0 }, one: { name: 'Laminado de un lado', price: 17.6 }, both: { name: 'Laminado de ambos lados', price: 35.2 } },
       'sk-suaje':    { none: { name: 'Sin suaje', price: 0 }, half: { name: 'Suaje de medio corte', price: 56 }, full: { name: 'Suaje de corte completo', price: 96 } },
-      'sk-reverso':  { none: { name: 'Sin impresión por el reverso', price: 0 }, yes: { name: 'Impresión por el reverso', price: 17.6 } }
+      'sk-reverso':  { none: { name: 'Sin impresión por el reverso', price: 0 }, yes: { name: 'Impresión por el reverso (+$2 por pieza)', price: 0, perPiece: 2 } }
     };
     let lastSheetQuote = null;
     // Acabado del sticker: solo se muestra en la cotización, no cambia costos ni ganancia
     const STICKER_SHINE = { brillante: 'Acabado brillante', mate: 'Acabado mate' };
-    // Paquete circular seleccionado (diámetro en cm) o null si la medida es personalizada
-    let sheetPreset = null;
-    // Precio por sticker y mínimo de piezas de cada paquete circular (diámetro en cm)
+    // Medida estándar seleccionada: { d: cm } (círculo = diámetro, cuadrado = lado; ocupan lo mismo, caja de d × d cm)
+    // o null. sheetCustom = true cuando eligieron "Medida personalizada / Silueta / Rectángulo".
+    let sheetPreset = null, sheetCustom = false;
+    // Precio por sticker y mínimo de piezas de cada medida estándar (2 a 10 cm)
     const CIRCLE_PACKS = {};
     [2, 3, 4, 5, 6, 7, 8, 9, 10].forEach(d => { CIRCLE_PACKS[d] = { price: d === 2 ? 3 : 4, min: d >= 7 ? 20 : 40 }; });
     let sheetMinMsg = '';
+    const presetLabel = p => `circular o cuadrado de ${p.d} cm`;
     function selectSheetPreset(d) {
-      sheetPreset = d;
-      if (d === 'silueta') {
-        const qs = document.getElementById('sheet-qty');
-        if ((parseInt(qs.value) || 0) < 40) qs.value = 40;               // mínimo de siluetas
-      }
-      if (d && d !== 'silueta') {                                          // El paquete fija el diámetro; la cantidad se elige por piezas
-        document.getElementById('sheet-width').value = d;
-        document.getElementById('sheet-height').value = d;
-        const qEl = document.getElementById('sheet-qty');
-        if ((parseInt(qEl.value) || 0) < CIRCLE_PACKS[d].min) qEl.value = CIRCLE_PACKS[d].min;   // respeta el mínimo de piezas
-      }
+      sheetPreset = { d }; sheetCustom = false;
+      document.getElementById('sheet-custom-size').classList.add('hidden');          // las medidas personalizadas no se muestran
+      document.getElementById('sheet-width').value = d;
+      document.getElementById('sheet-height').value = d;
+      const qEl = document.getElementById('sheet-qty');
+      if ((parseInt(qEl.value) || 0) < CIRCLE_PACKS[d].min) qEl.value = CIRCLE_PACKS[d].min;   // respeta el mínimo de piezas
       calculateSheetNesting();
     }
+    function selectSheetCustom() {
+      sheetPreset = null; sheetCustom = true;
+      document.getElementById('sheet-custom-size').classList.remove('hidden');       // aquí sí se piden ancho y alto máximos
+      calculateSheetNesting();
+    }
+    window.selectSheetCustom = selectSheetCustom;
     window.selectSheetPreset = selectSheetPreset;
     // Detalles del pedido: se piden solo cuando el cliente va a agregar al carrito
     function openOrderDetails() { document.getElementById('order-details-overlay').classList.remove('hidden'); }
@@ -1727,20 +1752,26 @@
     function calculateSheetNesting() {
       const w = parseFloat(document.getElementById('sheet-width').value) || 0;
       const h = parseFloat(document.getElementById('sheet-height').value) || 0;
-      // Si cambian la medida a mano, el paquete circular pasa a "Personalizado"
-      if (sheetPreset && sheetPreset !== 'silueta' && (w !== sheetPreset || h !== sheetPreset)) {
-        sheetPreset = null;
-        const cu = document.querySelector('input[name="sk-preset"][value="custom"]'); if (cu) cu.checked = true;
-      }
       const qty = Math.max(1, parseInt(document.getElementById('sheet-qty').value) || 1);
       const shineEl = document.querySelector('input[name="sk-acabado"]:checked');
       const shine = STICKER_SHINE[shineEl ? shineEl.value : 'brillante'];
       const mat = SHEET_MATERIALS[document.getElementById('sheet-material-select').value];
+      const matDesc = document.getElementById('sheet-material-desc');   // explica el tipo de papel couché elegido
+      matDesc.textContent = mat.desc || ''; matDesc.classList.toggle('hidden', !mat.desc);
       const finishes = Object.keys(STICKER_FINISHES).map(group => {
         const sel = document.querySelector(`input[name="${group}"]:checked`);
         return STICKER_FINISHES[group][sel ? sel.value : 'none'];
       });
       const hint = document.getElementById('sheet-hint');
+      if (!sheetPreset && !sheetCustom) {                                  // Aún no eligen medida: no se calcula nada
+        hint.classList.add('hidden');
+        ['sheet-per-page', 'sheet-total-pages', 'sheet-cols', 'sheet-rows', 'sheet-free-slots'].forEach(id => document.getElementById(id).textContent = '0');
+        ['sheet-layout', 'sheet-leftover'].forEach(id => document.getElementById(id).textContent = '—');
+        document.getElementById('sheet-total-price').textContent = 'Elige una medida';
+        document.getElementById('sheet-total-bar').textContent = 'Elige medida';
+        document.querySelectorAll('.pkg-only').forEach(e => e.classList.add('hidden'));
+        sheetMinMsg = 'Elige una medida de sticker'; lastSheetQuote = null; drawSheetCanvas(null); return;
+      }
 
       const a = sheetFit(w, h), b = sheetFit(h, w);
       const fit = (w > 0 && h > 0) ? (b.perPage > a.perPage ? b : a) : { perPage: 0 };
@@ -1758,14 +1789,15 @@
       else hint.classList.add('hidden');
 
       const pages = Math.ceil(qty / fit.perPage);
-      const pack = sheetPreset ? (sheetPreset === 'silueta' ? { price: 5, min: 40 } : CIRCLE_PACKS[sheetPreset]) : null;   // silueta: $5 por etiqueta
+      const pack = sheetPreset ? CIRCLE_PACKS[sheetPreset.d] : null;
       const belowMin = !!pack && qty < pack.min;
-      sheetMinMsg = belowMin ? (sheetPreset === 'silueta' ? `El mínimo para etiquetas de silueta es de ${pack.min} piezas.` : `El mínimo para stickers de ${sheetPreset} cm es de ${pack.min} piezas.`) : '';
+      sheetMinMsg = belowMin ? `El mínimo para stickers ${presetLabel(sheetPreset)} es de ${pack.min} piezas.` : '';
       if (belowMin) { hint.textContent = sheetMinMsg; hint.classList.remove('hidden'); }
       const base = pack ? qty * pack.price : pages * mat.price;
-      const chosen = finishes.filter(x => x.price > 0);
+      const chosen = finishes.filter(x => x.price > 0 || x.perPiece);
       const extrasPerSheet = chosen.reduce((sum, x) => sum + x.price, 0);
-      const extras = pages * extrasPerSheet;
+      const extrasPerPiece = chosen.reduce((sum, x) => sum + (x.perPiece || 0), 0);   // reverso: $2 por pieza
+      const extras = pages * extrasPerSheet + qty * extrasPerPiece;
       const total = base + extras;
       const usedW = fit.cols * fit.w + (fit.cols - 1) * SEP;
       const usedH = fit.rows * fit.h + (fit.rows - 1) * SEP;
@@ -1826,7 +1858,7 @@
 
     function sheetQuoteText(q) {
       return `Hola PERSONALIZA STUDIO, quiero cotizar STICKERS (hoja 33×48 cm):\n` +
-        `• Material: ${q.mat}\n• ${q.preset === 'silueta' ? 'Etiquetas de silueta: ' + q.w + ' × ' + q.h + ' cm' : q.preset ? 'Paquete circular de ' + q.preset + ' cm de diámetro' : 'Medida: ' + q.w + ' × ' + q.h + ' cm'}\n• Cantidad: ${q.qty}\n` +
+        `• Material: ${q.mat}\n• ${q.preset ? 'Paquete ' + presetLabel(q.preset) : 'Medida personalizada (máx.): ' + q.w + ' × ' + q.h + ' cm'}\n• Cantidad: ${q.qty}\n` +
         `• ${q.shine}\n` +
         `• ${q.fit.perPage} stickers por hoja, ${q.pages} hoja(s)\n` +
         (q.extras.length ? `• Acabados: ${q.extras.join(', ')}\n` : '') +
@@ -1839,7 +1871,7 @@
       const q = lastSheetQuote; if (!q) { toast(sheetMinMsg || 'Revisa las medidas de tu sticker'); return; }
       const phrase = document.getElementById('detail-phrase').value.trim();
       const file = document.getElementById('detail-file').files[0];
-      addToCart({ name: `Stickers ${q.mat}`, details: [q.preset === 'silueta' ? `silueta ${q.w}×${q.h} cm` : q.preset ? `circular ${q.preset} cm` : `${q.w}×${q.h} cm`, q.shine, ...q.extras, phrase && `“${phrase}”`, file && `diseño: ${file.name}`].filter(Boolean).join(', '), qty: 1, pieces: `${q.qty} stickers en ${q.pages} hoja(s)`, total: q.preset ? q.total : null });
+      addToCart({ name: `Stickers ${q.mat}`, details: [q.preset ? presetLabel(q.preset) : `${q.w}×${q.h} cm`, q.shine, ...q.extras, phrase && `“${phrase}”`, file && `diseño: ${file.name}`].filter(Boolean).join(', '), qty: 1, pieces: `${q.qty} stickers en ${q.pages} hoja(s)`, total: q.preset ? q.total : null });
     }
     Object.assign(window, { calculateSheetNesting, sendSheetQuoteWA, addSheetQuoteToCart });
 
