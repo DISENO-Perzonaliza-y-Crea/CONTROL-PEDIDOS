@@ -583,8 +583,8 @@
             <fieldset class="bg-white rounded-3xl border border-line p-4 sm:p-5">
               <legend class="font-bold px-1">4. Acabados</legend>
               <p class="text-sm text-soft">Elige los acabados que quieres para tus stickers.</p>
-              <div class="mt-3">
-                <p class="text-sm font-semibold mb-2">Acabado <span class="text-soft font-normal">(sin costo adicional)</span></p>
+              <div id="sk-acabado-group" class="mt-3">
+                <p class="text-sm font-semibold mb-2">Acabado</p>
                 <div class="grid grid-cols-2 gap-2">
                   <label class="finish"><input type="radio" name="sk-acabado" value="brillante" onchange="calculateSheetNesting()" checked><span>Brillante</span></label>
                   <label class="finish"><input type="radio" name="sk-acabado" value="mate" onchange="calculateSheetNesting()"><span>Mate</span></label>
@@ -595,7 +595,7 @@
                 <div class="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2">
                   <label class="finish"><input type="radio" name="sk-laminado" value="none" onchange="calculateSheetNesting()" checked><span>Sin laminado</span></label>
                   <label class="finish"><input type="radio" name="sk-laminado" value="one" onchange="calculateSheetNesting()"><span>Un lado</span></label>
-                  <label class="finish"><input type="radio" name="sk-laminado" value="both" onchange="calculateSheetNesting()"><span>Ambos lados</span></label>
+                  <label id="sk-laminado-both" class="finish"><input type="radio" name="sk-laminado" value="both" onchange="calculateSheetNesting()"><span>Ambos lados</span></label>
                 </div>
               </div>
               <div class="mt-3">
@@ -606,7 +606,7 @@
                   <label class="finish"><input type="radio" name="sk-suaje" value="full" onchange="calculateSheetNesting()"><span>Corte completo</span></label>
                 </div>
               </div>
-              <div class="mt-3">
+              <div id="sk-reverso-group" class="mt-3">
                 <p class="text-sm font-semibold mb-2">Impresión por el reverso</p>
                 <div class="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2">
                   <label class="finish"><input type="radio" name="sk-reverso" value="none" onchange="calculateSheetNesting()" checked><span>Sin reverso</span></label>
@@ -749,7 +749,7 @@
       { id: 'stickers-hoja', name: 'Stickers', category: 'Impresión y Papelería', price: 'Consultar precio', basePrice: null, quote: 'sheet',
         description: 'Stickers y etiquetas impresos en papel. Elige el material: papel couché, papel opalina, papel adhesivo, vinil blanco o vinil transparente. Acabados opcionales: laminado, suaje e impresión por el reverso. Si lleva impresión por el reverso, sube $2 por pieza.',
         variants: ['Papel Adhesivo', 'Papel Couché', 'Papel Opalina', 'Vinil Blanco', 'Vinil Transparente'],
-        views: ['STICKERS MEDIDAS.png', 'STICKERS TRANS 1.jfif', 'STICKERS TRANS 2.jfif', 'STICKER 2.jfif', 'STICKER 3.jfif', 'STICKERS 4.jfif', 'LIB COLOREAR 1.png', 'TARJ PRESEN 1.png'] },
+        views: ['STICKERS MEDIDAS.png', 'STICKERS TRANS 1.jfif', 'STICKERS TRANS 2.jfif', 'STICKER 2.jfif', 'STICKER 3.jfif', 'STICKERS 4.jfif', 'TARJ PRESEN 1.png'] },
       { id: 'vinil-corte-colores', name: 'Vinil de Corte de Colores', category: 'Materiales por Metro', price: '$640.00 MXN / metro ($160 por ¼ m)', basePrice: 160, quote: 'vinil-corte',
         description: 'Vinil de corte de color sólido en rollo de 55 cm. Se vende por fracciones de ¼ m con 0.4 cm de separación entre diseños.',
         variants: ['Negro', 'Blanco', 'Rojo', 'Azul Rey', 'Dorado', 'Rose Gold', 'Verde Menta', 'Amarillo Neón', 'Plata'],
@@ -1753,8 +1753,22 @@
       const w = parseFloat(document.getElementById('sheet-width').value) || 0;
       const h = parseFloat(document.getElementById('sheet-height').value) || 0;
       const qty = Math.max(1, parseInt(document.getElementById('sheet-qty').value) || 1);
+      // Opciones según material y laminado:
+      //  - Papel adhesivo: sin impresión por el reverso ni laminado de ambos lados
+      //  - Con laminado: no se ofrece el acabado brillante/mate
+      const isAdhesive = document.getElementById('sheet-material-select').value === 'adhesivo';
+      if (isAdhesive) {
+        const rv = document.querySelector('input[name="sk-reverso"][value="none"]'); if (rv) rv.checked = true;
+        const lb = document.querySelector('input[name="sk-laminado"]:checked');
+        if (lb && lb.value === 'both') document.querySelector('input[name="sk-laminado"][value="none"]').checked = true;
+      }
+      document.getElementById('sk-reverso-group').classList.toggle('hidden', isAdhesive);
+      document.getElementById('sk-laminado-both').classList.toggle('hidden', isAdhesive);
+      const lamEl = document.querySelector('input[name="sk-laminado"]:checked');
+      const hasLaminate = !!lamEl && lamEl.value !== 'none';
+      document.getElementById('sk-acabado-group').classList.toggle('hidden', hasLaminate);
       const shineEl = document.querySelector('input[name="sk-acabado"]:checked');
-      const shine = STICKER_SHINE[shineEl ? shineEl.value : 'brillante'];
+      const shine = hasLaminate ? '' : STICKER_SHINE[shineEl ? shineEl.value : 'brillante'];
       const mat = SHEET_MATERIALS[document.getElementById('sheet-material-select').value];
       const matDesc = document.getElementById('sheet-material-desc');   // explica el tipo de papel couché elegido
       matDesc.textContent = mat.desc || ''; matDesc.classList.toggle('hidden', !mat.desc);
@@ -1859,7 +1873,7 @@
     function sheetQuoteText(q) {
       return `Hola PERSONALIZA STUDIO, quiero cotizar STICKERS (hoja 33×48 cm):\n` +
         `• Material: ${q.mat}\n• ${q.preset ? 'Paquete ' + presetLabel(q.preset) : 'Medida personalizada (máx.): ' + q.w + ' × ' + q.h + ' cm'}\n• Cantidad: ${q.qty}\n` +
-        `• ${q.shine}\n` +
+        (q.shine ? `• ${q.shine}\n` : '') +
         `• ${q.fit.perPage} stickers por hoja, ${q.pages} hoja(s)\n` +
         (q.extras.length ? `• Acabados: ${q.extras.join(', ')}\n` : '') +
         (q.preset ? `• Total del paquete: ${money(q.total)} (${'$' + (q.total / q.qty).toFixed(2)} por sticker)\n` : '') +
